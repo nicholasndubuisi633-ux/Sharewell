@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharewell — Help & Support Community</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+:root { --primary:#165DFF; --success:#00B42A; --danger:#F53F3F; --warning:#FF7D00; --n1:#F2F3F5; --n2:#E5E6EB; --t1:#1D2129; --t2:#4E5969; }
+body { background:#F7F8FA; color:var(--t1); min-height:100vh; padding-bottom:40px; }
+button { font:inherit; cursor:pointer; }
+.hidden { display:none !important; }
+
+.site-header { position:sticky; top:0; z-index:100; background:#fff; padding:14px 20px; box-shadow:0 1px 2px rgba(0,0,0,.06); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.site-header h1 { font-size:20px; color:var(--primary); }
+.header-right { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--t2); flex-wrap:wrap; justify-content:flex-end; }
+.safety-bar { background:#FFF7E8; color:#8A4D00; padding:10px 16px; font-size:13px; text-align:center; line-height:1.5; }
+
+.btn { border:none; border-radius:8px; padding:10px 18px; font-size:15px; font-weight:500; color:#fff; background:var(--primary); }
+.btn-block { width:100%; }
+.btn-sm { padding:6px 14px; font-size:13px; }
+.btn-ghost { background:#fff; color:var(--primary); border:1px solid var(--primary); }
+.btn-danger { background:var(--danger); }
+.link-btn { background:none; border:none; color:var(--primary); font-weight:500; font-size:14px; padding:0; }
+.tiny { font-size:12px; }
+
+.container { max-width:520px; margin:0 auto; padding:16px; }
+.card { background:#fff; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.section-heading { font-size:18px; font-weight:600; margin:24px 0 14px; }
+.empty { text-align:center; color:var(--t2); padding:20px 0; font-size:14px; }
+.hint { font-size:12px; color:var(--t2); margin-top:6px; }
+.center { text-align:center; margin:14px 0; }
+
+.chips { position:sticky; top:60px; z-index:90; background:#fff; padding:12px 16px; display:flex; gap:10px; overflow-x:auto; border-bottom:1px solid var(--n2); }
+.chip { border:none; padding:6px 16px; border-radius:16px; font-size:14px; white-space:nowrap; background:var(--n1); color:var(--t2); }
+.chip.active { background:var(--primary); color:#fff; }
+
+.auth-box { max-width:420px; margin:24px auto; padding:24px; background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+.auth-title { text-align:center; font-size:22px; margin-bottom:20px; color:var(--primary); }
+.auth-msg { font-size:14px; color:var(--danger); margin-bottom:14px; text-align:center; }
+.form-group { margin-bottom:16px; }
+.label { display:block; margin-bottom:6px; font-size:14px; font-weight:500; }
+.input { width:100%; padding:12px; border:1px solid var(--n2); border-radius:8px; font-size:15px; background:#fff; }
+.input:focus { outline:none; border-color:var(--primary); }
+textarea.input { resize:vertical; min-height:90px; }
+.checkbox { display:flex; align-items:center; gap:8px; font-size:14px; margin-bottom:12px; }
+.toggle-text { text-align:center; margin-top:16px; font-size:14px; color:var(--t2); }
+
+.composer-title { font-size:16px; font-weight:600; margin-bottom:14px; }
+.post-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.avatar { width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; flex-shrink:0; }
+.avatar.big { width:84px; height:84px; font-size:30px; margin:0 auto 10px; }
+.meta { flex:1; min-width:0; }
+.author { font-weight:600; font-size:15px; }
+.author-link { color:var(--primary); cursor:pointer; }
+.time { font-size:12px; color:var(--t2); margin-top:2px; }
+.badge { font-size:11px; padding:2px 7px; border-radius:4px; margin-left:4px; font-weight:500; }
+.badge.urgent { background:var(--danger); color:#fff; }
+.badge.pin { background:#E8F3FF; color:var(--primary); }
+.cat { display:inline-block; font-size:11px; padding:3px 10px; border-radius:10px; background:#E8F3FF; color:var(--primary); margin-bottom:10px; }
+.cat.medical { background:#FFECE8; color:var(--danger); }
+.cat.education { background:#E8FFEA; color:var(--success); }
+.cat.success { background:#FFF7E8; color:var(--warning); }
+.content { font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; margin-bottom:10px; }
+.amount { font-size:14px; color:var(--primary); font-weight:500; margin-bottom:10px; }
+.actions { display:flex; flex-wrap:wrap; gap:18px; padding-top:10px; border-top:1px solid var(--n1); }
+.act { background:none; border:none; font-size:14px; color:var(--t2); padding:0; }
+.act.liked { color:var(--danger); }
+.act.danger { color:var(--danger); }
+.comments { margin-top:10px; }
+.comment { font-size:14px; padding:8px 0; border-bottom:1px solid var(--n1); overflow-wrap:anywhere; }
+.cname { font-weight:600; margin-right:4px; }
+.comment-form { display:flex; gap:8px; margin-top:10px; }
+.comment-form .input { padding:8px 12px; font-size:14px; }
+
+.profile-card { text-align:center; }
+.profile-card h2 { font-size:20px; }
+.stats { display:flex; justify-content:center; gap:36px; margin:14px 0; }
+.stats strong { display:block; font-size:20px; color:var(--primary); }
+.stats span { font-size:12px; color:var(--t2); }
+
+.story { background:#F2FFF4; border-left:4px solid var(--success); padding:14px; border-radius:0 8px 8px 0; margin-bottom:12px; }
+.story p { font-size:14px; line-height:1.6; margin-top:6px; }
+.status { font-size:12px; padding:3px 8px; border-radius:4px; margin-left:6px; }
+.status.pending { background:#FFF7E8; color:#8A4D00; }
+.status.rejected { background:#FFECE8; color:var(--danger); }
+.status.approved { background:#E8FFEA; color:var(--success); }
+
+.admin { background:#FFF1F0; border:1px solid #FFCCC9; padding:18px; border-radius:8px; margin-top:24px; }
+.admin h4 { font-size:14px; margin:16px 0 8px; }
+.admin-item { background:#fff; border-radius:8px; padding:12px; margin-bottom:8px; font-size:14px; }
+.admin-item p { margin-bottom:6px; overflow-wrap:anywhere; }
+
+.toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1D2129; color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; z-index:200; max-width:90%; text-align:center; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <h1>🤝 Sharewell</h1>
+    <div class="header-right">
+        <span id="whoami"></span>
+        <button id="profileBtn" class="btn btn-sm btn-ghost hidden" type="button">My profile</button>
+        <button id="openAuthBtn" class="btn btn-sm" type="button">Sign in</button>
+        <button id="logoutBtn" class="link-btn hidden" type="button">Sign out</button>
+    </div>
+</header>
+<div class="safety-bar">
+    ⚠️ Always verify before sending money. Admin will NEVER ask for your password, card details or PIN. Stay safe!
+</div>
+
+<section id="authScreen" class="auth-box hidden">
+    <h2 class="auth-title">Welcome to Sharewell</h2>
+    <div id="authMsg" class="auth-msg hidden" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+        <div class="form-group">
+            <label class="label" for="loginEmail">Email address</label>
+            <input type="email" class="input" id="loginEmail" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label class="label" for="loginPassword">Password</label>
+            <input type="password" class="input" id="loginPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-block">Sign in</button>
+        <p class="toggle-text">New here? <button type="button" class="link-btn" data-show="register">Create an account</button></p>
+    </form>
+
+    <form id="registerForm" class="hidden" novalidate>
+        <div class="form-group">
+            <label class="label" for="regName">Full name</label>
+            <input type="text" class="input" id="regName" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+            <label class="label" for="regEmail">Email address</label>
+            <input type="email" class="input" id="regEmail" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label class="label" for="regPassword">Password</label>
+            <input type="password" class="input" id="regPassword" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+        </div>
+        <button type="submit" class="btn btn-block">Create account</button>
+        <p class="toggle-text">Already have an account? <button type="button" class="link-btn" data-show="login">Sign in</button></p>
+    </form>
+
+    <p class="toggle-text"><button type="button" class="link-btn" id="closeAuthBtn">Close</button></p>
+</section>
+
+<nav id="chipsNav" class="chips">
+    <button class="chip active" data-cat="all" type="button">All</button>
+    <button class="chip" data-cat="medical" type="button">🏥 Medical</button>
+    <button class="chip" data-cat="education" type="button">📚 Education</button>
+    <button class="chip" data-cat="food" type="button">🍎 Food</button>
+    <button class="chip" data-cat="shelter" type="button">🏠 Shelter</button>
+    <button class="chip" data-cat="empowerment" type="button">💼 Business</button>
+    <button class="chip" data-cat="success" type="button">🎉 Success</button>
+</nav>
+
+<main id="feedView" class="container">
+    <section class="card">
+        <div id="composerGuest">
+            <p class="empty">Sign in to ask for help or share an update.</p>
+        </div>
+
+        <form id="newPostForm" class="hidden" novalidate>
+            <h3 class="composer-title">Ask for help or share an update</h3>
+            <div class="form-group">
+                <label class="label" for="postCategory">Category</label>
+                <select class="input" id="postCategory">
+                    <option value="medical">🏥 Medical</option>
+                    <option value="education">📚 Education</option>
+                    <option value="food">🍎 Food</option>
+                    <option value="shelter">🏠 Shelter</option>
+                    <option value="empowerment">💼 Business</option>
+                    <option value="success">🎉 Success story</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="label" for="postContent">Your message</label>
+                <textarea class="input" id="postContent" maxlength="1000" placeholder="Tell people what you need or what happened"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="label" for="postAmount">Amount needed (₦, optional)</label>
+                <input type="number" class="input" id="postAmount" min="0" max="100000000" step="1" placeholder="0">
+            </div>
+            <label class="checkbox"><input type="checkbox" id="postUrgent"> Mark as urgent</label>
+            <label class="checkbox"><input type="checkbox" id="postAnonymous"> Post anonymously</label>
+            <button type="submit" class="btn btn-block">Submit for approval</button>
+            <p class="hint">Your post appears once an admin approves it.</p>
+        </form>
+    </section>
+
+    <h3 class="section-heading">📢 Requests</h3>
+    <div id="postsList"></div>
+
+    <h3 class="section-heading">✨ Success stories</h3>
+    <div id="successStories"></div>
+
+    <section id="mySection" class="hidden">
+        <h3 class="section-heading">📝 Your submissions</h3>
+        <div id="myPosts"></div>
+    </section>
+
+    <section id="adminPanel" class="admin hidden">
+        <h3>🛡️ Admin</h3>
+        <h4>Waiting for approval</h4>
+        <div id="pendingList"></div>
+        <h4>Reports</h4>
+        <div id="reportList"></div>
+        <h4>Live posts</h4>
+        <div id="livePosts"></div>
+        <h4>Users</h4>
+        <div id="userList"></div>
+    </section>
+</main>
+
+<section id="profileView" class="container hidden"></section>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+    getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, signOut, sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+    getFirestore, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+    collection, query, where, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* ---------- Config ---------- */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCd9XkF8G_RB9NIOwHZWjozqTqmB9z2xdg",
+    authDomain: "sharewell-b4e15.firebaseapp.com",
+    projectId: "sharewell-b4e15",
+    storageBucket: "sharewell-b4e15.firebasestorage.app",
+    messagingSenderId: "217629576838",
+    appId: "1:217629576838:web:9ba0f39227b58099d38b07"
+};
+
+// Must match the admin email in the Firestore rules. The rules enforce admin rights; this only controls what the page shows.
+const ADMIN_EMAIL = "nicholasndubuisi633@gmail.com";
+
+const CATEGORIES = {
+    medical: "🏥 Medical", education: "📚 Education", food: "🍎 Food",
+    shelter: "🏠 Shelter", empowerment: "💼 Business", success: "🎉 Success"
+};
+const REPORT_REASONS = ["scam", "fake", "spam", "inappropriate", "other"];
+const STATUS_LABEL = { pending: "Awaiting approval", rejected: "Not approved", approved: "Live" };
+
+const AUTH_ERRORS = {
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/email-already-in-use": "An account with this email already exists.",
+    "auth/weak-password": "Password must be at least 8 characters.",
+    "auth/too-many-requests": "Too many attempts. Please wait a few minutes.",
+    "auth/network-request-failed": "Network error. Check your connection."
+};
+
+/* ---------- Setup ---------- */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const state = { user: null, profile: null, admin: false, category: "all", viewUid: null };
+
+// Holds the name typed at sign-up until the profile is saved, so the header never shows the email prefix.
+let pendingName = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const naira = n => "₦" + Number(n || 0).toLocaleString("en-NG");
+const millis = x => x?.createdAt?.toMillis?.() ?? 0;
+const initials = name => String(name).trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "?";
+
+function timeAgo(ts) {
+    const ms = ts?.toMillis?.();
+    if (!ms) return "just now";
+    const mins = Math.floor((Date.now() - ms) / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return `${mins} min ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs} hr ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days} day${days > 1 ? "s" : ""} ago`;
+}
+
+let toastTimer;
+function toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+}
+
+function setAuthMsg(text) {
+    $("authMsg").textContent = text;
+    $("authMsg").classList.toggle("hidden", !text);
+}
+
+function openAuth(mode = "login") {
+    $("authScreen").classList.remove("hidden");
+    $("loginForm").classList.toggle("hidden", mode !== "login");
+    $("registerForm").classList.toggle("hidden", mode !== "register");
+    setAuthMsg("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeAuth() {
+    $("authScreen").classList.add("hidden");
+}
+
+// Runs an action, then refreshes the page. Shows a friendly message on failure.
+async function run(action, okMessage) {
+    try {
+        await action();
+        if (okMessage) toast(okMessage);
+    } catch (err) {
+        console.error(err);
+        toast(err.code === "permission-denied"
+            ? "You don't have permission to do that. Your account may be suspended."
+            : "Something went wrong. Please try again.");
+    }
+    await renderAll();
+}
+
+/* ---------- Accounts ---------- */
+
+onAuthStateChanged(auth, async user => {
+    try {
+        if (user) {
+            // Pick up email verification after the link has been clicked.
+            await user.reload();
+
+            const sus = await getDoc(doc(db, "suspensions", user.uid));
+            if (sus.exists()) {
+                await signOut(auth);
+                // Show the sign-in form with the message. Don't call openAuth(), because that clears the message.
+                $("authScreen").classList.remove("hidden");
+                $("loginForm").classList.remove("hidden");
+                $("registerForm").classList.add("hidden");
+                setAuthMsg("This account has been suspended. Please contact support.");
+                return renderAll();
+            }
+
+            const [userSnap, profSnap] = await Promise.all([
+                getDoc(doc(db, "users", user.uid)),
+                getDoc(doc(db, "profiles", user.uid))
+            ]);
+            state.user = user;
+            state.profile = profSnap.exists() ? profSnap.data()
+                : userSnap.exists() ? { name: userSnap.data().name }
+                : pendingName ? { name: pendingName }
+                : { name: user.email.split("@")[0] };
+            state.admin = user.email === ADMIN_EMAIL && user.emailVerified;
+            closeAuth();
+        } else {
+            state.user = null;
+            state.profile = null;
+            state.admin = false;
+            state.viewUid = null;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+    await renderAll();
+});
+
+$("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    setAuthMsg("");
+    try {
+        const cred = await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+        if (cred.user.email === ADMIN_EMAIL && !cred.user.emailVerified) {
+            sendEmailVerification(cred.user).catch(() => {});
+            toast("Admin email not verified yet. We sent you a verification link.");
+        }
+        e.target.reset();
+    } catch (err) {
+        setAuthMsg(AUTH_ERRORS[err.code] || "Something went wrong. Please try again.");
+    }
+});
+
+$("registerForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    setAuthMsg("");
+    const name = $("regName").value.trim();
+    const email = $("regEmail").value.trim();
+    const password = $("regPassword").value;
+
+    if (!name || name.length > 80) return setAuthMsg("Please enter your name (80 characters or fewer).");
+    if (!$("regEmail").checkValidity()) return setAuthMsg("Please enter a valid email address.");
+    if (password.length < 8) return setAuthMsg("Password must be at least 8 characters.");
+
+    pendingName = name;
+    try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await setDoc(doc(db, "users", cred.user.uid), {
+            name,
+            email: cred.user.email,
+            createdAt: serverTimestamp()
+        });
+        await setDoc(doc(db, "profiles", cred.user.uid), {
+            name,
+            createdAt: serverTimestamp()
+        });
+        state.profile = { name };
+        pendingName = null;
+        sendEmailVerification(cred.user).catch(() => {});
+        toast("Account created. Please check your email to verify it.");
+        e.target.reset();
+        await renderAll();
+    } catch (err) {
+        pendingName = null;
+        setAuthMsg(AUTH_ERRORS[err.code] || "Something went wrong. Please try again.");
+    }
+});
+
+/* ---------- Header ---------- */
+
+function renderHeader() {
+    const signedIn = !!state.user;
+    $("openAuthBtn").classList.toggle("hidden", signedIn);
+    $("logoutBtn").classList.toggle("hidden", !signedIn);
+    $("profileBtn").classList.toggle("hidden", !signedIn);
+    $("whoami").textContent = signedIn
+        ? (state.profile?.name || "") + (state.admin ? " · Admin" : "")
+        : "";
+    $("composerGuest").classList.toggle("hidden", signedIn);
+    $("newPostForm").classList.toggle("hidden", !signedIn);
+    $("mySection").classList.toggle("hidden", !signedIn);
+    $("adminPanel").classList.toggle("hidden", !state.admin);
+    document.querySelectorAll(".chip").forEach(c =>
+        c.classList.toggle("active", c.dataset.cat === state.category));
+}
+
+/* ---------- Posts ---------- */
+
+async function getApprovedPosts() {
+    const snap = await getDocs(query(collection(db, "posts"), where("status", "==", "approved")));
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+async function renderFeed() {
+    let posts = await getApprovedPosts();
+    posts = state.category === "all"
+        ? posts.filter(p => p.category !== "success")
+        : posts.filter(p => p.category === state.category);
+    posts.sort((a, b) => (b.pinned === true) - (a.pinned === true) || millis(b) - millis(a));
+
+    const cards = await Promise.all(posts.map(postCard));
+    $("postsList").innerHTML = cards.length ? cards.join("") : '<p class="empty">No requests here yet.</p>';
+}
+
+async function postCard(p) {
+    const [likesSnap, commentsSnap] = await Promise.all([
+        getDocs(collection(db, "posts", p.id, "likes")),
+        getDocs(collection(db, "posts", p.id, "comments"))
+    ]);
+    const uid = state.user?.uid;
+    const liked = !!uid && likesSnap.docs.some(d => d.id === uid);
+    const comments = commentsSnap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => millis(a) - millis(b));
+    const isOwner = !!uid && p.authorUid === uid;
+    const showName = !p.anonymous || state.admin || isOwner;
+    const name = showName ? p.author : "Anonymous";
+    const authorHTML = showName && p.authorUid
+        ? `<span class="author-link" data-act="profile" data-uid="${esc(p.authorUid)}">${esc(name)}</span>`
+        : esc(name);
+
+    return `
+    <article class="card" data-id="${esc(p.id)}">
+        <div class="post-head">
+            <div class="avatar">${esc(initials(name))}</div>
+            <div class="meta">
+                <div class="author">${authorHTML}${p.urgent ? '<span class="badge urgent">URGENT</span>' : ""}${p.pinned ? '<span class="badge pin">📌 Pinned</span>' : ""}</div>
+                <div class="time">${esc(timeAgo(p.createdAt))}</div>
+            </div>
+        </div>
+        <span class="cat ${esc(p.category)}">${esc(CATEGORIES[p.category] || p.category)}</span>
+        <p class="content">${esc(p.content)}</p>
+        ${p.amount ? `<p class="amount">Amount needed: ${naira(p.amount)}</p>` : ""}
+        <div class="actions">
+            <button class="act ${liked ? "liked" : ""}" data-act="like" type="button">${liked ? "♥" : "♡"} ${likesSnap.size}</button>
+            <button class="act" data-act="share" type="button">🔗 Share</button>
+            ${uid && !isOwner ? '<button class="act" data-act="report" type="button">🚩 Report</button>' : ""}
+            ${state.admin ? '<button class="act danger" data-act="delete" type="button">🗑 Delete</button>' : ""}
+        </div>
+        <div class="comments">
+            ${comments.map(c => commentHTML(c)).join("")}
+            ${uid
+                ? `<form class="comment-form"><input class="input" name="text" maxlength="500" placeholder="Write a comment…" required><button class="btn btn-sm" type="submit">Post</button></form>`
+                : '<p class="hint">Sign in to comment.</p>'}
+        </div>
+    </article>`;
+}
+
+function commentHTML(c) {
+    const canDelete = state.admin || (state.user && c.authorUid === state.user.uid);
+    return `
+    <div class="comment">
+        <span class="cname">${esc(c.authorName)}</span> ${esc(c.text)}
+        ${canDelete ? ` <button class="link-btn tiny" data-act="del-comment" data-cid="${esc(c.id)}" type="button">Delete</button>` : ""}
+    </div>`;
+}
+
+async function renderStories() {
+    const stories = (await getApprovedPosts())
+        .filter(p => p.category === "success")
+        .sort((a, b) => millis(b) - millis(a));
+    $("successStories").innerHTML = stories.length
+        ? stories.map(p => `<div class="story"><strong>${esc(p.anonymous ? "Anonymous" : p.author)}</strong><p>${esc(p.content)}</p></div>`).join("")
+        : '<p class="empty">No success stories yet.</p>';
+}
+
+async function renderMine() {
+    if (!state.user) return;
+    const snap = await getDocs(query(collection(db, "posts"), where("authorUid", "==", state.user.uid)));
+    const posts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => millis(b) - millis(a));
+    $("myPosts").innerHTML = posts.length ? posts.map(p => `
+        <div class="card" data-id="${esc(p.id)}">
+            <span class="cat ${esc(p.category)}">${esc(CATEGORIES[p.category] || p.category)}</span>
+            <span class="status ${esc(p.status)}">${esc(STATUS_LABEL[p.status] || p.status)}</span>
+            <p class="content">${esc(p.content)}</p>
+            ${p.status !== "approved" ? '<button class="btn btn-sm btn-danger" data-act="delete" type="button">Delete</button>' : ""}
+        </div>`).join("")
+        : '<p class="empty">You haven\'t posted anything yet.</p>';
+}
+
+/* ---------- Profiles ---------- */
+
+async function renderProfile() {
+    const feed = $("feedView"), chips = $("chipsNav"), view = $("profileView");
+    const uid = state.viewUid;
+
+    if (!uid) {
+        view.classList.add("hidden");
+        feed.classList.remove("hidden");
+        chips.classList.remove("hidden");
+        return;
+    }
+    feed.classList.add("hidden");
+    chips.classList.add("hidden");
+    view.classList.remove("hidden");
+
+    if (!state.user) {
+        view.innerHTML = '<p class="empty">Sign in to view profiles.</p>';
+        return;
+    }
+
+    const isOwn = uid === state.user.uid;
+    const profRef = doc(db, "profiles", uid);
+    let profSnap = await getDoc(profRef);
+
+    // Create the profile for accounts that were made before profiles existed.
+    if (!profSnap.exists() && isOwn) {
+        await setDoc(profRef, { name: state.profile?.name || "Member", createdAt: serverTimestamp() });
+        profSnap = await getDoc(profRef);
+    }
+    if (!profSnap.exists()) {
+        view.innerHTML = `<p class="empty">This profile doesn't exist.</p>
+            <p class="center"><button class="link-btn" data-act="close-profile" type="button">← Back to feed</button></p>`;
+        return;
+    }
+
+    const prof = profSnap.data();
+    const [postsSnap, followersSnap, followingSnap, followCheck] = await Promise.all([
+        getDocs(query(collection(db, "posts"), where("authorUid", "==", uid), where("status", "==", "approved"))),
+        getDocs(query(collection(db, "follows"), where("followedUid", "==", uid))),
+        getDocs(query(collection(db, "follows"), where("followerUid", "==", uid))),
+        isOwn ? null : getDoc(doc(db, "follows", `${state.user.uid}_${uid}`))
+    ]);
+
+    const posts = postsSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => millis(b) - millis(a));
+    const following = !isOwn && followCheck.exists();
+    const joined = prof.createdAt?.toDate?.().toLocaleDateString("en-NG", { year: "numeric", month: "long" }) || "";
+    const cards = await Promise.all(posts.map(postCard));
+
+    const button = isOwn
+        ? `<button class="btn btn-sm btn-ghost" data-act="edit-name" type="button">Edit name</button>`
+        : `<button class="btn btn-sm ${following ? "btn-ghost" : ""}" data-act="follow" data-uid="${esc(uid)}" type="button">${following ? "Following ✓" : "Follow"}</button>`;
+
+    view.innerHTML = `
+    <p class="center" style="text-align:left"><button class="link-btn" data-act="close-profile" type="button">← Back to feed</button></p>
+    <div class="card profile-card">
+        <div class="avatar big">${esc(initials(prof.name))}</div>
+        <h2>${esc(prof.name)}</h2>
+        ${joined ? `<p class="hint">Joined ${esc(joined)}</p>` : ""}
+        <div class="stats">
+            <div><strong>${posts.length}</strong><span>Posts</span></div>
+            <div><strong>${followersSnap.size}</strong><span>Followers</span></div>
+            <div><strong>${followingSnap.size}</strong><span>Following</span></div>
+        </div>
+        ${button}
+    </div>
+    <h3 class="section-heading">Posts</h3>
+    ${cards.length ? cards.join("") : '<p class="empty">No approved posts yet.</p>'}`;
+}
+
+async function toggleFollow(uid) {
+    if (!state.user) return toast("Sign in to follow people.");
+    if (uid === state.user.uid) return toast("You can't follow yourself.");
+    const ref = doc(db, "follows", `${state.user.uid}_${uid}`);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+        await deleteDoc(ref);
+        toast("Unfollowed.");
+    } else {
+        await setDoc(ref, { followerUid: state.user.uid, followedUid: uid, createdAt: serverTimestamp() });
+        toast("Following.");
+    }
+}
+
+async function editName() {
+    const name = (prompt("Your name (80 characters or fewer):", state.profile?.name || "") || "").trim();
+    if (!name || name.length > 80) return toast("Please enter a name up to 80 characters.");
+    await updateDoc(doc(db, "profiles", state.user.uid), { name });
+    state.profile = { ...state.profile, name };
+    toast("Name updated. Older posts keep the name they were posted with.");
+}
+
+/* ---------- Admin ---------- */
+
+async function renderAdmin() {
+    if (!state.admin) return;
+    const [pendingSnap, liveSnap, reportSnap, userSnap, susSnap] = await Promise.all([
+        getDocs(query(collection(db, "posts"), where("status", "==", "pending"))),
+        getDocs(query(collection(db, "posts"), where("status", "==", "approved"))),
+        getDocs(collection(db, "reports")),
+        getDocs(collection(db, "users")),
+        getDocs(collection(db, "suspensions"))
+    ]);
+    const byNewest = (a, b) => millis(b) - millis(a);
+    const toList = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    const pending = toList(pendingSnap).sort(byNewest);
+    $("pendingList").innerHTML = pending.length ? pending.map(p => `
+        <div class="admin-item" data-id="${esc(p.id)}">
+            <p><strong>${esc(p.author)}</strong> · ${esc(CATEGORIES[p.category] || p.category)}${p.urgent ? " · URGENT" : ""}${p.anonymous ? " · anonymous" : ""}</p>
+            <p>${esc(p.content)}</p>
+            ${p.amount ? `<p>${naira(p.amount)}</p>` : ""}
+            <div class="actions">
+                <button class="btn btn-sm" data-act="approve" type="button">Approve</button>
+                <button class="btn btn-sm btn-danger" data-act="reject" type="button">Reject</button>
+            </div>
+        </div>`).join("") : '<p class="empty">Nothing waiting for review.</p>';
+
+    const reports = toList(reportSnap).sort(byNewest);
+    $("reportList").innerHTML = reports.length ? reports.map(r => `
+        <div class="admin-item" data-id="${esc(r.postId)}" data-rid="${esc(r.id)}">
+            <p>Reason: <strong>${esc(r.reason)}</strong></p>
+            <p class="hint">Post: ${esc(r.postId)} · Reported by: ${esc(r.reporterUid)}</p>
+            <div class="actions">
+                <button class="btn btn-sm btn-danger" data-act="remove-reported" type="button">Remove post</button>
+                <button class="btn btn-sm btn-ghost" data-act="dismiss-report" type="button">Dismiss</button>
+            </div>
+        </div>`).join("") : '<p class="empty">No reports.</p>';
+
+    const live = toList(liveSnap).sort(byNewest);
+    $("livePosts").innerHTML = live.length ? live.map(p => `
+        <div class="admin-item" data-id="${esc(p.id)}">
+            <p><strong>${esc(p.author)}</strong> · ${esc(CATEGORIES[p.category] || p.category)}</p>
+            <p>${esc(p.content)}</p>
+            <div class="actions">
+                <button class="btn btn-sm btn-ghost" data-act="pin" type="button">${p.pinned ? "Unpin" : "Pin"}</button>
+                <button class="btn btn-sm btn-danger" data-act="delete" type="button">Delete</button>
+            </div>
+        </div>`).join("") : '<p class="empty">No live posts.</p>';
+
+    const suspended = new Set(susSnap.docs.map(d => d.id));
+    const users = toList(userSnap).filter(u => u.email !== ADMIN_EMAIL);
+    $("userList").innerHTML = users.length ? users.map(u => `
+        <div class="admin-item">
+            <p><strong>${esc(u.name)}</strong><br><span class="hint">${esc(u.email)}</span></p>
+            <button class="btn btn-sm ${suspended.has(u.id) ? "btn-ghost" : "btn-danger"}"
+                data-act="suspend" data-uid="${esc(u.id)}" data-sus="${suspended.has(u.id)}" type="button">
+                ${suspended.has(u.id) ? "Unsuspend" : "Suspend"}
+            </button>
+        </div>`).join("") : '<p class="empty">No users yet.</p>';
+}
+
+/* ---------- Actions ---------- */
+
+async function toggleLike(postId) {
+    if (!state.user) return toast("Sign in to like posts.");
+    const ref = doc(db, "posts", postId, "likes", state.user.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()) await deleteDoc(ref);
+    else await setDoc(ref, { createdAt: serverTimestamp() });
+}
+
+async function addComment(postId, text) {
+    if (!state.user) return toast("Sign in to comment.");
+    const body = text.trim();
+    if (!body || body.length > 500) return toast("Comments must be 1 to 500 characters.");
+    await addDoc(collection(db, "posts", postId, "comments"), {
+        authorUid: state.user.uid,
+        authorName: state.profile?.name || "Member",
+        text: body,
+        createdAt: serverTimestamp()
+    });
+}
+
+async function deleteComment(postId, commentId) {
+    await deleteDoc(doc(db, "posts", postId, "comments", commentId));
+}
+
+async function reportPost(postId) {
+    if (!state.user) return toast("Sign in to report posts.");
+    const reason = (prompt(`Why are you reporting this? Type one: ${REPORT_REASONS.join(", ")}`) || "").trim().toLowerCase();
+    if (!REPORT_REASONS.includes(reason)) return toast("Please type one of: " + REPORT_REASONS.join(", ") + ".");
+    await addDoc(collection(db, "reports"), {
+        reporterUid: state.user.uid,
+        postId,
+        reason,
+        createdAt: serverTimestamp()
+    });
+    toast("Thanks. An admin will review this.");
+}
+
+async function sharePost(postId) {
+    const url = `${location.origin}${location.pathname}#post-${postId}`;
+    await navigator.clipboard.writeText(url);
+    toast("Link copied.");
+}
+
+async function deletePostFully(postId) {
+    if (state.admin) {
+        const comments = await getDocs(collection(db, "posts", postId, "comments"));
+        for (const c of comments.docs) await deleteDoc(c.ref);
+    }
+    await deleteDoc(doc(db, "posts", postId));
+}
+
+async function moderate(postId, status) {
+    await updateDoc(doc(db, "posts", postId), { status });
+}
+
+async function togglePin(postId) {
+    const ref = doc(db, "posts", postId);
+    const snap = await getDoc(ref);
+    await updateDoc(ref, { pinned: !snap.data().pinned });
+}
+
+async function toggleSuspend(uid, isSuspended) {
+    const ref = doc(db, "suspensions", uid);
+    if (isSuspended) await deleteDoc(ref);
+    else await setDoc(ref, { suspendedAt: serverTimestamp() });
+}
+
+/* ---------- Event wiring ---------- */
+
+document.addEventListener("click", e => {
+    const t = e.target;
+
+    const chip = t.closest(".chip");
+    if (chip) {
+        state.category = chip.dataset.cat;
+        return renderAll();
+    }
+    if (t.closest("#openAuthBtn")) return openAuth("login");
+    if (t.closest("#closeAuthBtn")) return closeAuth();
+    if (t.closest("#logoutBtn")) return run(() => signOut(auth), "Signed out.");
+    if (t.closest("#profileBtn")) {
+        state.viewUid = state.user?.uid || null;
+        window.scrollTo({ top: 0 });
+        return renderAll();
+    }
+
+    const showBtn = t.closest("[data-show]");
+    if (showBtn) return openAuth(showBtn.dataset.show);
+
+    const btn = t.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const id = btn.closest("[data-id]")?.dataset.id;
+    const rid = btn.closest("[data-rid]")?.dataset.rid;
+
+    switch (act) {
+        case "profile":
+            state.viewUid = btn.dataset.uid;
+            window.scrollTo({ top: 0 });
+            return renderAll();
+        case "close-profile":
+            state.viewUid = null;
+            return renderAll();
+        case "follow":   return run(() => toggleFollow(btn.dataset.uid));
+        case "edit-name": return run(() => editName());
+        case "like":     return run(() => toggleLike(id));
+        case "share":    return run(() => sharePost(id), "Link copied.");
+        case "report":   return run(() => reportPost(id));
+        case "delete":
+            if (!confirm("Delete this post permanently?")) return;
+            return run(() => deletePostFully(id), "Post deleted.");
+        case "del-comment":
+            return run(() => deleteComment(btn.closest("[data-id]").dataset.id, btn.dataset.cid), "Comment deleted.");
+        case "approve":  return run(() => moderate(id, "approved"), "Post approved.");
+        case "reject":   return run(() => moderate(id, "rejected"), "Post rejected.");
+        case "pin":      return run(() => togglePin(id));
+        case "remove-reported":
+            if (!confirm("Remove this post permanently?")) return;
+            return run(async () => {
+                await deletePostFully(id);
+                await deleteDoc(doc(db, "reports", rid));
+            }, "Post removed.");
+        case "dismiss-report":
+            return run(() => deleteDoc(doc(db, "reports", rid)), "Report dismissed.");
+        case "suspend":
+            return run(() => toggleSuspend(btn.dataset.uid, btn.dataset.sus === "true"));
+    }
+});
+
+document.addEventListener("submit", e => {
+    const form = e.target;
+
+    if (form.classList.contains("comment-form")) {
+        e.preventDefault();
+        const postId = form.closest("[data-id]").dataset.id;
+        const input = form.elements.text;
+        return run(() => addComment(postId, input.value), "Comment posted.");
+    }
+
+    if (form.id === "newPostForm") {
+        e.preventDefault();
+        if (!state.user) return toast("Please sign in first.");
+
+        const category = $("postCategory").value;
+        const content = $("postContent").value.trim();
+        const amount = Math.round(Number($("postAmount").value || 0));
+
+        if (!CATEGORIES[category]) return toast("Please choose a category.");
+        if (!content || content.length > 1000) return toast("Your message must be 1 to 1000 characters.");
+        if (!Number.isFinite(amount) || amount < 0 || amount > 100000000) return toast("Please enter a valid amount.");
+
+        return run(async () => {
+            await addDoc(collection(db, "posts"), {
+                authorUid: state.user.uid,
+                author: state.profile?.name || "Member",
+                category,
+                content,
+                amount,
+                urgent: $("postUrgent").checked,
+                anonymous: $("postAnonymous").checked,
+                status: "pending",
+                pinned: false,
+                createdAt: serverTimestamp()
+            });
+            form.reset();
+        }, "Submitted! It will appear once an admin approves it.");
+    }
+});
+
+/* ---------- Render everything ---------- */
+
+async function renderAll() {
+    renderHeader();
+    await Promise.all([renderProfile(), renderFeed(), renderStories(), renderMine(), renderAdmin()]
+        .map(p => p.catch(err => console.error(err))));
+}
+</script>
+</body>
+</html>
